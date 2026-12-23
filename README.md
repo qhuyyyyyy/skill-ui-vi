@@ -6,13 +6,15 @@ Bộ skill này là cách mình dạy AI làm khác đi. Thay vì dặn miệng 
 
 ## Demo
 
-`demo/index.html` là một trang quản lý đơn hàng cho shop nhỏ, dựng bằng chính bộ skill này, một file HTML duy nhất, mở lên là chạy. Có tìm kiếm, lọc theo trạng thái, bấm vào đơn để mở chi tiết, tạo đơn mới có kiểm tra dữ liệu nhập, đổi trạng thái đơn, sáng/tối, và chạy được ở màn hình 375px. Dữ liệu nằm trong trang nên tải lại là về ban đầu, nhưng mọi thao tác trong trang đều chạy thật.
+`demo/index.html` là "Sổ Crypto", một trang theo dõi giá crypto dựng bằng chính bộ skill này, một file HTML duy nhất, mở lên là chạy. Có bảng giá 10 coin (BTC, ETH, SOL, BNB, XRP, ADA, DOGE, LINK, AVAX, DOT) kèm giá quy đổi sang đồng, biến động 24h và 7 ngày, vốn hóa và khối lượng; tìm kiếm, lọc theo dõi/tăng/giảm, bấm tiêu đề cột để sắp xếp, gắn sao theo dõi. Bấm vào một coin mở chi tiết với biểu đồ 24h/7 ngày/30 ngày và ô quy đổi coin sang USD. Ngoài ra còn có mục danh mục tự tính giá trị và lãi/lỗ theo giá mua bạn nhập, mục cảnh báo giá chạm mốc, sáng/tối, và chạy được ở màn hình 375px.
+
+Giá lấy trực tiếp từ API công khai của Binance khi có mạng. Không tải được thì trang dùng giá mẫu chụp sẵn và ghi rõ thời điểm chụp ngay trên trang, không giả vờ là giá trực tiếp. Biểu đồ cũng vậy: lấy nến thật từ Binance, lỗi thì vẽ đường minh họa và ghi rõ là minh họa. Vốn hóa là ước tính từ nguồn cung lưu hành gần đúng, giá đồng quy đổi tạm tính theo 26.350 ₫/USD. Danh mục, cảnh báo và danh sách theo dõi chỉ lưu trong trình duyệt của bạn. Đây là demo giao diện, không phải lời khuyên đầu tư.
 
 Xem trực tiếp trên GitHub Pages: [demo](demo/) — nếu link chưa mở được thì tải repo về và mở `demo/index.html` bằng trình duyệt.
 
-![Demo quản lý đơn hàng, giao diện tối](docs/screenshots/demo-desktop-dark.png)
+![Sổ Crypto, bảng giá coin giao diện tối](docs/screenshots/demo-desktop-dark.png)
 
-![Chi tiết một đơn hàng](docs/screenshots/demo-drawer.png)
+![Chi tiết Bitcoin với biểu đồ giá](docs/screenshots/demo-drawer.png)
 
 | Giao diện sáng | Điện thoại 375px |
 |---|---|
@@ -75,7 +77,7 @@ minimal-ui-design/    SKILL.md, assets/{tokens.css, components.css, reference-*.
 svg-icon-system/      SKILL.md, references/icon-grammar.md, scripts/build_sprite.py, assets/icons/*.svg (63)
 ui-design-audit/      SKILL.md, scripts/{audit_ui.py, check_contrast.py}
 ui-review-loop/       SKILL.md, scripts/screenshot.py
-demo/                 index.html — demo quản lý đơn hàng dựng bằng bộ skill này
+demo/                 index.html — Sổ Crypto, demo web crypto dựng bằng bộ skill này
 docs/screenshots/     ảnh chụp demo
 ```
 
