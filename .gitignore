@@ -1,0 +1,18 @@
+# Hệ điều hành và trình soạn thảo
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Node (nếu dùng build_sprite --react hoặc công cụ chụp ảnh)
+node_modules/
+
+# Sản phẩm sinh ra khi chạy script kiểm tra
+build/
+shots/

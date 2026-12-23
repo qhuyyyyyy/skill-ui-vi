@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northwind - Dự án</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8z"/><path d="m3.5 12 8.5 4.5 8.5-4.5"/><path d="m3.5 16 8.5 4.5 8.5-4.5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6"/><path d="M18.5 14.4c1.9.7 3 2.5 3 5.6"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h3.8l2 2.5h7.2a2 2 0 0 1 2 2V17.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></symbol>
+<symbol id="i-alert-triangle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 3.5 19h17z"/><path d="M12 10v4M12 16.5v.01"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 13.5 6 6a2 2 0 0 1 1.9-1.4h8.2A2 2 0 0 1 18 6l2.5 7.5"/><path d="M3.5 13.5V18a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-4.5h-5l-1.2 2.2H9.7L8.5 13.5z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10.5 5 5 5-5"/><path d="M4.5 19.5h15"/></symbol>
+</svg>
+<div class="stage">
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Northwind</div>
+    <div class="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" placeholder="Tìm dự án" aria-label="Tìm dự án" id="q"><span class="kbd">/</span></div>
+    <div class="nav-label">Điều hướng</div>
+    <nav class="nav" aria-label="Điều hướng">
+      <a href="#" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Dự án<span class="count" id="count">0</span></a>
+      <a href="#"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Tổng quan</a>
+      <a href="#"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Nhóm</a>
+      <a href="#"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>Tệp</a>
+      <a href="#"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg>Cài đặt</a>
+    </nav>
+  </aside>
+  <main class="main">
+    <h1 class="title">Dự án <span>Tháng 10, 2026</span></h1>
+    <div class="stats">
+      <section class="card stat"><div class="k">Dự án đang chạy</div><div class="v">24</div><div class="d is-positive">+3 so với tháng trước</div></section>
+      <section class="card stat"><div class="k">Công việc đang mở</div><div class="v">138</div><div class="d is-negative">-12 so với tuần trước</div></section>
+      <section class="card stat"><div class="k">Dung lượng đã dùng</div><div class="v">62%</div><div class="d">62 GB trên 100 GB</div></section>
+    </div>
+    <div class="banner is-caution" style="margin-bottom:12px"><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg>Dung lượng đã dùng 62%. Hãy lưu trữ các dự án cũ để giải phóng chỗ.</div>
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="Lọc theo trạng thái" id="seg">
+        <button aria-pressed="true" data-f="all">Tất cả</button>
+        <button aria-pressed="false" data-f="active">Đang chạy</button>
+        <button aria-pressed="false" data-f="archived">Đã lưu trữ</button>
+      </div>
+      <span class="grow"></span>
+      <button class="btn btn-icon btn-ghost" id="theme" aria-label="Đổi giao diện sáng tối" data-tip="Đổi giao diện sáng tối"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <button class="btn btn-primary" id="new"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Dự án mới</button>
+    </div>
+    <div class="table-wrap" id="wrap">
+      <table class="table">
+        <thead><tr><th>Tên</th><th>Chủ sở hữu</th><th>Trạng thái</th><th>Cập nhật</th><th class="num">Dung lượng</th></tr></thead>
+        <tbody id="body"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden><div class="ico"><svg class="icon" aria-hidden="true"><use href="#i-inbox"/></svg></div><h3>Không tìm thấy dự án</h3><p>Thử từ khóa hoặc bộ lọc khác.</p></div>
+    </div>
+  </main>
+</div>
+</div>
+
+<aside class="drawer" id="drawer" aria-label="Chi tiết dự án">
+  <div class="toolbar"><h2 style="margin:0;font:500 16px/24px var(--font-sans)">Chi tiết dự án</h2><span class="grow"></span><button class="btn btn-icon btn-ghost btn-sm" data-close aria-label="Đóng"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <h3 id="d_name" style="margin:16px 0 4px;font:400 22px/28px var(--font-sans);letter-spacing:-.01em"></h3>
+  <div class="mono muted" id="d_meta" style="font-size:12px"></div>
+  <div class="modal-actions" style="justify-content:flex-start"><button class="btn" id="d_arch"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Lưu trữ</button><button class="btn btn-ghost" data-close>Đóng</button></div>
+</aside>
+
+<div class="backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="m_t">
+  <div class="modal">
+    <h2 id="m_t">Dự án mới</h2>
+    <p>Đặt tên cho dự án. Bạn có thể đổi mọi thứ sau.</p>
+    <div class="field"><label for="m_name">Tên</label><input class="input" id="m_name" placeholder="Ví dụ: Chiến dịch mùa xuân"><div class="hint is-error" id="m_err" hidden>Nhập tên để tiếp tục.</div></div>
+    <div class="field" style="margin-top:12px"><label for="m_tpl">Mẫu</label><select class="select" id="m_tpl"><option>Trống</option><option>Website</option><option>Ứng dụng di động</option></select></div>
+    <label class="check" style="margin-top:16px;justify-content:space-between">Dự án riêng tư<input type="checkbox" class="switch" role="switch"></label>
+    <div class="modal-actions"><button class="btn btn-ghost" data-close>Hủy</button><button class="btn btn-primary" id="m_ok">Tạo</button></div>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+var ST={active:"Đang chạy",review:"Đang duyệt",archived:"Đã lưu trữ"};
+var data=[
+{n:"Atlas redesign",o:"Mai Tran",s:"active",u:"2 giờ trước",z:"4.2 GB"},
+{n:"Billing migration",o:"Leo Park",s:"review",u:"5 giờ trước",z:"1.8 GB"},
+{n:"Mobile onboarding",o:"Ana Silva",s:"active",u:"Hôm qua",z:"860 MB"},
+{n:"Data warehouse",o:"Ken Ito",s:"active",u:"2 ngày trước",z:"21.4 GB"},
+{n:"Brand guidelines",o:"Mai Tran",s:"archived",u:"Tuần trước",z:"312 MB"},
+{n:"Partner portal",o:"Sam Cole",s:"review",u:"Tuần trước",z:"2.9 GB"},
+{n:"Analytics v2",o:"Ana Silva",s:"archived",u:"3 tuần trước",z:"6.1 GB"}];
+var filter="all",query="",sel=null,$=function(i){return document.getElementById(i)};
+function td(t,c){var e=document.createElement("td");if(c)e.className=c;e.textContent=t;return e}
+function badge(s){var b=document.createElement("span");b.className="badge"+(s==="active"?" is-positive":s==="review"?" is-caution":"");var d=document.createElement("i");d.className="dot";b.appendChild(d);b.appendChild(document.createTextNode(ST[s]));return b}
+function render(){
+  var body=$("body");body.textContent="";
+  var rows=data.filter(function(r){return(filter==="all"||r.s===filter)&&r.n.toLowerCase().indexOf(query.toLowerCase())>-1});
+  rows.forEach(function(r){var tr=document.createElement("tr");tr.tabIndex=0;
+    tr.appendChild(td(r.n,"strong"));tr.appendChild(td(r.o));var c=document.createElement("td");c.appendChild(badge(r.s));tr.appendChild(c);
+    tr.appendChild(td(r.u));tr.appendChild(td(r.z,"num"));
+    tr.onclick=function(){openDrawer(r)};tr.onkeydown=function(e){if(e.key==="Enter")openDrawer(r)};body.appendChild(tr)});
+  $("empty").hidden=rows.length>0;$("count").textContent=data.length}
+function skeleton(){var body=$("body");body.textContent="";for(var i=0;i<5;i++){var tr=document.createElement("tr");for(var j=0;j<5;j++){var c=document.createElement("td");var s=document.createElement("span");s.className="skeleton";s.style.width=(40+(i*7+j*13)%50)+"%";c.appendChild(s);tr.appendChild(c)}body.appendChild(tr)}}
+function toast(msg,err){var t=document.createElement("div");t.className="toast"+(err?" is-error":"");var s=document.createElement("span");s.textContent=msg;var x=document.createElement("button");x.className="x";x.setAttribute("aria-label","Đóng");x.innerHTML='<svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>';x.onclick=function(){t.remove()};t.appendChild(s);t.appendChild(x);$("toasts").appendChild(t);if(!err)setTimeout(function(){t.remove()},2000)}
+function openDrawer(r){sel=r;$("d_name").textContent=r.n;$("d_meta").textContent=r.o+" · "+ST[r.s]+" · "+r.z;$("d_arch").disabled=r.s==="archived";$("drawer").classList.add("is-open")}
+function closeAll(){$("drawer").classList.remove("is-open");$("modal").classList.remove("is-open")}
+document.querySelectorAll("[data-close]").forEach(function(b){b.onclick=closeAll});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll();if(e.key==="/"&&document.activeElement.tagName!=="INPUT"){e.preventDefault();$("q").focus()}});
+$("modal").onclick=function(e){if(e.target===$("modal"))closeAll()};
+$("d_arch").onclick=function(){sel.s="archived";closeAll();render();toast("Đã lưu trữ: {name}".replace("{name}",sel.n))};
+$("new").onclick=function(){$("m_name").value="";$("m_err").hidden=true;$("m_name").removeAttribute("aria-invalid");$("modal").classList.add("is-open");$("m_name").focus()};
+$("m_ok").onclick=function(){var n=$("m_name").value.trim();if(!n){$("m_err").hidden=false;$("m_name").setAttribute("aria-invalid","true");return}
+  data.unshift({n:n,o:"Mai Tran",s:"active",u:"Vừa xong",z:"0 MB"});closeAll();render();toast("Đã tạo: {name}".replace("{name}",n))};
+$("q").oninput=function(e){query=e.target.value;render()};
+document.querySelectorAll("#seg button").forEach(function(b){b.onclick=function(){filter=b.dataset.f;document.querySelectorAll("#seg button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});render()}});
+$("theme").onclick=function(){var h=document.documentElement,dark=h.dataset.theme!=="light"&&!(h.dataset.theme==="auto"&&matchMedia("(prefers-color-scheme: light)").matches);h.dataset.theme=dark?"light":"dark"};
+skeleton();setTimeout(render,900);
+</script>
+</body>
+</html>

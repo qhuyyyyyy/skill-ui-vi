@@ -1,0 +1,97 @@
+/* Minimal UI tokens v2. Dark-first. Never hardcode values in components.
+   Theme: default = dark.  data-theme="light" forces light.  data-theme="auto" follows the OS. */
+:root {
+  color-scheme: dark;
+  --font-sans: "Inter", "Geist", "Segoe UI Variable", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", "Cascadia Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --bg: #0a0a0a;
+  --surface-1: #0f0f0f;
+  --surface-2: #141414;
+  --surface-3: #1c1c1c;
+  --border: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.10);
+  --text-1: #f2f2f2;
+  --text-2: #a1a1a1;
+  --text-3: #6b6b6b;
+  --positive: #5fcf9b;
+  --negative: #e0766b;
+  --caution: #d4b062;
+  --overlay: rgba(0, 0, 0, 0.55);
+  /* brand hook: override these two to add a brand accent (see SKILL.md). Default = neutral. */
+  --accent: var(--text-1);
+  --accent-fg: var(--bg);
+
+  --chart-1: #d4b062;
+  --chart-2: #cf8d56;
+  --chart-3: #9a8bc9;
+  --chart-4: #6f9bc4;
+  --chart-5: #8a8a8a;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px; --radius-xl: 20px;
+
+  --control-sm: 28px; --control-md: 36px; --control-lg: 40px; --row-h: 44px;
+
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --z-sticky: 10; --z-dropdown: 20; --z-modal: 50; --z-toast: 60;
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 140ms;
+  --dur-panel: 240ms;
+  --ring: 0 0 0 2px var(--bg), 0 0 0 4px rgba(255, 255, 255, 0.35);
+}
+
+[data-density="compact"] { --control-md: 32px; --row-h: 36px; }
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f4f4;
+  --surface-1: #fafafa;
+  --surface-2: #ffffff;
+  --surface-3: #efefef;
+  --border: rgba(0, 0, 0, 0.07);
+  --border-strong: rgba(0, 0, 0, 0.12);
+  --text-1: #141414;
+  --text-2: #5c5c5c;
+  --text-3: #767676;
+  --positive: #16794a;
+  --negative: #c4483d;
+  --caution: #8f6a1a;
+  --overlay: rgba(0, 0, 0, 0.35);
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --ring: 0 0 0 2px var(--bg), 0 0 0 4px rgba(0, 0, 0, 0.4);
+}
+@media (prefers-color-scheme: light) {
+  [data-theme="auto"] {
+    color-scheme: light;
+    --bg: #f4f4f4;
+    --surface-1: #fafafa;
+    --surface-2: #ffffff;
+    --surface-3: #efefef;
+    --border: rgba(0, 0, 0, 0.07);
+    --border-strong: rgba(0, 0, 0, 0.12);
+    --text-1: #141414;
+    --text-2: #5c5c5c;
+    --text-3: #767676;
+    --positive: #16794a;
+    --negative: #c4483d;
+    --caution: #8f6a1a;
+    --overlay: rgba(0, 0, 0, 0.35);
+    --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.12);
+    --ring: 0 0 0 2px var(--bg), 0 0 0 4px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+[hidden] { display: none !important; }
+body { margin: 0; font: 400 14px/20px var(--font-sans); color: var(--text-1); background: var(--bg); -webkit-font-smoothing: antialiased; }
+.mono { font-family: var(--font-mono); }
+.muted { color: var(--text-3); }
+.num { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+::selection { background: var(--surface-3); color: var(--text-1); }
+:focus-visible { outline: none; box-shadow: var(--ring); border-radius: var(--radius-md); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
