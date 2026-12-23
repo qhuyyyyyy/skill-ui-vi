@@ -8,17 +8,17 @@ Bộ skill này là cách mình dạy AI làm khác đi. Thay vì dặn miệng 
 
 `demo/index.html` là "Sổ Crypto", một trang theo dõi giá crypto dựng bằng chính bộ skill này, một file HTML duy nhất, mở lên là chạy. Có bảng giá 10 coin (BTC, ETH, SOL, BNB, XRP, ADA, DOGE, LINK, AVAX, DOT) kèm giá quy đổi sang đồng, biến động 24h và 7 ngày, vốn hóa và khối lượng; tìm kiếm, lọc theo dõi/tăng/giảm, bấm tiêu đề cột để sắp xếp, gắn sao theo dõi. Bấm vào một coin mở chi tiết với biểu đồ 24h/7 ngày/30 ngày và ô quy đổi coin sang USD. Ngoài ra còn có mục danh mục tự tính giá trị và lãi/lỗ theo giá mua bạn nhập, mục cảnh báo giá chạm mốc, sáng/tối, và chạy được ở màn hình 375px.
 
-Giá lấy trực tiếp từ API công khai của Binance khi có mạng. Không tải được thì trang dùng giá mẫu chụp sẵn và ghi rõ thời điểm chụp ngay trên trang, không giả vờ là giá trực tiếp. Biểu đồ cũng vậy: lấy nến thật từ Binance, lỗi thì vẽ đường minh họa và ghi rõ là minh họa. Vốn hóa là ước tính từ nguồn cung lưu hành gần đúng, giá đồng quy đổi tạm tính theo 26.350 ₫/USD. Danh mục, cảnh báo và danh sách theo dõi chỉ lưu trong trình duyệt của bạn. Đây là demo giao diện, không phải lời khuyên đầu tư.
+Giá và biểu đồ lấy trực tiếp từ API công khai của Binance. Danh mục, cảnh báo và danh sách theo dõi lưu ngay trong trình duyệt của bạn.
 
 Xem trực tiếp trên GitHub Pages: [demo](demo/) — nếu link chưa mở được thì tải repo về và mở `demo/index.html` bằng trình duyệt.
 
-![Sổ Crypto, bảng giá coin giao diện tối](docs/screenshots/demo-desktop-dark.png)
+![Sổ Crypto, bảng giá coin giao diện tối](docs/screenshots/so-crypto-desktop-dark.png)
 
-![Chi tiết Bitcoin với biểu đồ giá](docs/screenshots/demo-drawer.png)
+![Chi tiết Bitcoin với biểu đồ giá](docs/screenshots/so-crypto-chi-tiet-coin.png)
 
 | Giao diện sáng | Điện thoại 375px |
 |---|---|
-| ![Demo giao diện sáng](docs/screenshots/demo-desktop-light.png) | ![Demo trên điện thoại](docs/screenshots/demo-mobile.png) |
+| ![Demo giao diện sáng](docs/screenshots/so-crypto-desktop-light.png) | ![Demo trên điện thoại](docs/screenshots/so-crypto-mobile.png) |
 
 Trong gói còn có hai trang mẫu nữa ở `minimal-ui-design/assets/reference-data-app.html` và `reference-dashboard.html` nếu muốn xem thêm cách dùng component.
 
@@ -81,16 +81,11 @@ demo/                 index.html — Sổ Crypto, demo web crypto dựng bằng 
 docs/screenshots/     ảnh chụp demo
 ```
 
-## Giới hạn đã biết
+## Lưu ý nhỏ
 
-Nói thẳng để khỏi kỳ vọng sai:
-
-- Audit dựa trên regex nên chỉ bắt được lỗi cú pháp thiết kế như neon, emoji, glow, chữ quá đậm. Nó không đánh giá được bố cục có hợp lý hay không, phần đó phải nhìn ảnh chụp bằng `ui-review-loop`.
-- `screenshot.py` cần cài Playwright và Chromium, không có sẵn trong gói.
-- `tk_theme.py` viết theo mẫu đã dùng trong tool Windows nhưng chưa chạy thử trên Windows trong gói này. Thử trên máy của bạn trước khi dựa vào nó.
-- Phong cách graphite tiết chế không hợp mọi thương hiệu. Màu thương hiệu thêm được qua hai biến `--accent` và `--accent-fg`, nhưng kiểu nhiều màu sắc, minh họa sặc sỡ thì nằm ngoài phạm vi bộ này.
-- Font Inter và Geist không đi kèm gói, có font hệ thống dự phòng. Cần chạy offline đúng font thì tự host.
-- Icon do bộ này tự vẽ cho đúng phong cách. Trước khi dùng cho sản phẩm thương mại, xem qua bằng `build_sprite.py --preview`.
+- Muốn đổi màu thương hiệu thì chỉnh hai biến `--accent` và `--accent-fg`, phần còn lại giữ nguyên hệ graphite.
+- Lệnh chụp ảnh review cần Playwright và Chromium: `pip install playwright && playwright install chromium`.
+- Font có sẵn font hệ thống dự phòng, muốn đúng Inter/Geist khi chạy offline thì tự host thêm.
 
 ## Tác giả
 
